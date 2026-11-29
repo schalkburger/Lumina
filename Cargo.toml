@@ -1,9 +1,9 @@
 [package]
 name = "lumina"
-version = "2.0.0"
+version = "2.0.2"
 edition = "2024"
 rust-version = "1.95"
-description = "Quick, small, native, multi-platform Discord overlay alternative, with some enhancements"
+description = "Lumina"
 
 [profile.release]
 opt-level = 3
