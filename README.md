@@ -10,18 +10,18 @@ This is a fork of [Orbolay](https://github.com/SpikeHD/Orbolay) with additional 
 
 ## Features
 
-* Voice channel member list and status (who is speaking/muted/deafened/etc)
-* Custom notifications
-* Mute/deafen/disconnect controls
-* Soundboard buttons
-* Customizable layout, colors, border radius, etc.
-* Configurator settings window with live preview
-* Customizable keybinds for all actions
-* Tray icon with quick access to settings and quit
-* User row background color picker (with HSV gradient)
-* Voice and notification offset positioning
-* Streaming indicator icon
-* Speaking border indicator (green outline on active users)
+- Voice channel member list and status (who is speaking/muted/deafened/etc)
+- Custom notifications
+- Mute/deafen/disconnect controls
+- Soundboard buttons
+- Customizable layout, colors, border radius, etc.
+- Configurator settings window with live preview
+- Customizable keybinds for all actions
+- Tray icon with quick access to settings and quit
+- User row background color picker (with HSV gradient)
+- Voice and notification offset positioning
+- Streaming indicator icon
+- Speaking border indicator (green outline on active users)
 
 ## Installation
 
@@ -30,10 +30,10 @@ This is a fork of [Orbolay](https://github.com/SpikeHD/Orbolay) with additional 
 
 ## How to Use
 
-| Action              | Default Keybind     |
-|---------------------|---------------------|
-| Open/close overlay  | Left Shift + `      |
-| Open configurator   | C                   |
+| Action             | Default Keybind |
+| ------------------ | --------------- |
+| Open/close overlay | Left Shift + `  |
+| Open configurator  | C               |
 
 ## Configuration
 
@@ -74,6 +74,14 @@ cargo build --release
 ```
 
 The binary will be at `target/release/lumina` (or `lumina.exe` on Windows).
+
+### Hot reloading
+
+Build, watch, and serve Lumina with live reloading
+
+```
+dx serve
+```
 
 ## License
 

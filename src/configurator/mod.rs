@@ -4,7 +4,7 @@ use freya::prelude::*;
 use crate::{
   app_state::SharedAppState,
   config::{Config, DisplayVoiceMembers, TransportMode, load_config, save_config},
-  util::colors::{self, DARKISH_BLUE, LIGHT_GRAY, SUPERLIGHT_GRAY, GRAY},
+  util::colors::{self, DARKISH_BLUE, LIGHT_GRAY, SUPERLIGHT_GRAY, GRAY, MUTED_GRAY},
 };
 
 #[cfg(not(target_os = "macos"))]
@@ -487,17 +487,17 @@ fn configurator(shared: SharedAppState, redraw_tx: flume::Sender<()>) -> impl In
             .text_align(TextAlign::Center)
             .width(Size::fill()),
         )
-    });
-    // .child(divider())
-    // .child(
-    //   label()
-    //     .text("Press \"C\" with the overlay open to open this window again!")
-    //     .color(SUPERLIGHT_GRAY)
-    //     .font_size(12.)
-    //     .margin(16.)
-    //     .text_align(TextAlign::Center)
-    //     .width(Size::fill()),
-    // );
+    })
+    .child(divider())
+    .child(
+      label()
+        .text(format!("Lumina {}", env!("CARGO_PKG_VERSION")))
+        .color(MUTED_GRAY)
+        .font_size(12.)
+        .margin(16.)
+        .text_align(TextAlign::Center)
+        .width(Size::fill()),
+    );
 
   rect()
     .width(Size::fill())
