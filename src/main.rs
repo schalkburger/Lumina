@@ -11,7 +11,10 @@ use gumdrop::Options;
 use native_dialog::{MessageDialogBuilder, MessageLevel};
 #[cfg(target_os = "windows")]
 use winit::platform::windows::WindowAttributesExtWindows;
-use winit::{dpi::PhysicalPosition, window::WindowLevel};
+use winit::{
+  dpi::{PhysicalPosition, PhysicalSize},
+  window::WindowLevel,
+};
 
 use crate::{
   app_state::{AppState, SharedAppState},
@@ -22,7 +25,8 @@ use crate::{
   config_watcher::start_config_watcher,
   configurator::{open_configurator, open_configurator_standalone},
   display::{
-    save_window_position, specific_monitor_or_primary, update_monitor, window_size_for_display,
+    is_visible_on_any_monitor, save_window_position, specific_monitor_or_primary, update_monitor,
+    window_size_for_display,
   },
   manager::OverlayManager,
   notifications::create_notification_thread,
@@ -134,11 +138,7 @@ fn main() {
 
   // Compute the initial window size for the chosen display.
   let window_size = window_size_for_display(&display);
-
-  let initial_position = config
-    .window_position
-    .map(|(x, y)| PhysicalPosition::new(x, y))
-    .unwrap_or_else(|| PhysicalPosition::new(monitor_position.0, monitor_position.1));
+  let window_size_px = PhysicalSize::new(window_size.width as u32, window_size.height as u32);
 
   #[cfg(target_os = "linux")]
   {
@@ -197,7 +197,15 @@ fn main() {
           .with_decorations(false)
           .with_transparency(true)
           .with_background(Color::TRANSPARENT)
-          .with_window_attributes(move |mut w, _event_loop| {
+          .with_window_attributes(move |mut w, event_loop| {
+            let initial_position = config
+              .window_position
+              .map(|(x, y)| PhysicalPosition::new(x, y))
+              .filter(|pos| {
+                is_visible_on_any_monitor(*pos, window_size_px, event_loop.available_monitors())
+              })
+              .unwrap_or_else(|| PhysicalPosition::new(monitor_position.0, monitor_position.1));
+
             w = w
               .with_inner_size(window_size)
               .with_resizable(false)
